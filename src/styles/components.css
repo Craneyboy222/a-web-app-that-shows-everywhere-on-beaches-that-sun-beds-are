@@ -1,0 +1,39 @@
+/* Component styles */
+
+.header {
+  @apply bg-white shadow-md;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.navbar {
+  @apply flex items-center justify-between p-4;
+}
+
+.map-container {
+  @apply h-screen w-full;
+}
+
+.card {
+  @apply bg-white shadow-lg rounded-lg p-4;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  @apply shadow-xl transform scale-105;
+}
+
+.modal {
+  @apply fixed inset-0 flex items-center justify-center bg-black bg-opacity-50;
+}
+
+.modal-content {
+  @apply bg-white rounded-lg p-6 shadow-lg max-w-lg w-full;
+}
+
+.loader {
+  @apply border-t-4 border-blue-500 rounded-full w-10 h-10 animate-spin;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+}

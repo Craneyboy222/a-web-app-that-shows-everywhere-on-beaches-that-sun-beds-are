@@ -1,0 +1,128 @@
+openapi: 3.0.0
+info:
+  title: Sun Bed Rental API
+  version: 1.0.0
+  description: API documentation for the Sun Bed Rental application
+  contact:
+    name: Support Team
+    email: support@sunbedrental.com
+servers:
+  - url: http://localhost:3000
+    description: Development server
+paths:
+  /api/beaches:
+    get:
+      summary: Retrieve a list of all beaches
+      responses:
+        '200':
+          description: A list of beaches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Beach'
+  /api/beaches/{id}:
+    get:
+      summary: Retrieve details of a specific beach
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: ID of the beach to retrieve
+      responses:
+        '200':
+          description: Details of a specific beach
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Beach'
+  /api/sunbeds:
+    get:
+      summary: Retrieve available sun beds with optional filters
+      responses:
+        '200':
+          description: A list of available sun beds
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SunBed'
+  /api/bookings:
+    post:
+      summary: Create a new booking for a sun bed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Booking'
+      responses:
+        '201':
+          description: Booking created successfully
+  /api/bookings/{id}:
+    get:
+      summary: Retrieve details of a specific booking
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: ID of the booking to retrieve
+      responses:
+        '200':
+          description: Details of a specific booking
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+components:
+  schemas:
+    Beach:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        location:
+          type: string
+        description:
+          type: string
+    SunBed:
+      type: object
+      properties:
+        id:
+          type: integer
+        beach_id:
+          type: integer
+        availability:
+          type: boolean
+        price:
+          type: number
+          format: float
+        amenities:
+          type: object
+    Booking:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        sunbed_id:
+          type: integer
+        booking_date:
+          type: string
+          format: date
+        status:
+          type: string
+securitySchemes:
+  bearerAuth:
+    type: http
+    scheme: bearer
+    bearerFormat: JWT

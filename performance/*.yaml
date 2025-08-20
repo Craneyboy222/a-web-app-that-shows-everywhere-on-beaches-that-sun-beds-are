@@ -1,0 +1,35 @@
+load_balancer:
+  type: "application"
+  auto_scaling:
+    min_instances: 2
+    max_instances: 10
+    metrics:
+      - type: "CPUUtilization"
+        target: 50
+
+cdn:
+  provider: "AWS CloudFront"
+  origin:
+    - "https://example-bucket.s3.amazonaws.com"
+  cache_behavior:
+    default:
+      ttl: 86400
+
+monitoring:
+  provider: "AWS CloudWatch"
+  metrics:
+    - "RequestCount"
+    - "ErrorRate"
+    - "Latency"
+  alerts:
+    - condition: "ErrorRate > 1%"
+      action: "notify_dev"
+
+performance_testing:
+  tool: "k6"
+  config:
+    scenarios:
+      - name: "Load Test"
+        executor: "constant-vus"
+        vus: 50
+        duration: "30s"

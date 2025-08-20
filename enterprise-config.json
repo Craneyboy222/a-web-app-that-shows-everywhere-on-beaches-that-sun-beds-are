@@ -1,0 +1,13 @@
+{
+  "projectName": "Sunbed Rental Platform",
+  "compliance": {
+    "gdpr": true,
+    "ccpa": true
+  },
+  "security": {
+    "owasp": "recommended"
+  },
+  "performance": {
+    "caching": "enabled"
+  }
+}

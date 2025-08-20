@@ -1,0 +1,7 @@
+{
+  "agentConfig": {
+    "model": "gpt-4",
+    "task": "code generation",
+    "enterpriseContext": "sunbed-rental-platform"
+  }
+}
